@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Rye Ruther Kyle Pasco | Developer & QA Portfolio</title>
+  <meta name="description" content="Portfolio of Rye Ruther Kyle Pasco: software projects, development experience, QA work, and technical skills.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --surface: #111c2d;
+      --surface-2: #16243a;
+      --ink: #f1f5fb;
+      --muted: #a8b6ca;
+      --line: #293951;
+      --accent: #8db4ff;
+      --accent-2: #a9e4d0;
+      --gold: #f5d58b;
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 85% 0%, #1b2e4b 0, transparent 36rem), var(--bg);
+      color: var(--ink);
+      font: 16px/1.7 "Manrope", system-ui, sans-serif;
+    }
+    a { color: var(--accent); text-underline-offset: .22em; }
+    a:hover { color: #c1d6ff; }
+    a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
+    .wrap { width: min(var(--max), calc(100% - 3rem)); margin-inline: auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 10;
+      border-bottom: 1px solid rgb(41 57 81 / 75%);
+      background: rgb(11 18 32 / 88%); backdrop-filter: blur(16px);
+    }
+    .nav { min-height: 72px; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; }
+    .brand { color: var(--ink); text-decoration: none; font-weight: 800; letter-spacing: -.04em; }
+    .brand span { color: var(--accent); }
+    nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+    nav a { color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 700; }
+    nav a:hover { color: var(--ink); }
+    .hero { padding-block: clamp(5rem, 11vw, 9rem) 5rem; }
+    .eyebrow, .kicker, .tag, .meta-label {
+      font: 500 .76rem/1.4 "DM Mono", monospace;
+      letter-spacing: .09em; text-transform: uppercase;
+    }
+    .eyebrow { color: var(--accent-2); display: inline-flex; align-items: center; gap: .65rem; }
+    .eyebrow::before { content: ""; width: 1.8rem; height: 1px; background: var(--accent-2); }
+    h1 { max-width: 900px; margin: 1.25rem 0 1.5rem; font-size: clamp(2.8rem, 8vw, 6.2rem); line-height: .99; letter-spacing: -.075em; }
+    h1 span { color: var(--accent); }
+    .hero-copy { max-width: 680px; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.2rem); }
+    .hero-links { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .7rem 1rem; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: .9rem; }
+    .button.primary { background: var(--accent); color: #0b1220; border-color: var(--accent); }
+    .button:hover { transform: translateY(-1px); }
+    section { padding-block: 4.5rem; border-top: 1px solid var(--line); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+    h2 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.055em; line-height: 1.1; }
+    .section-note { color: var(--muted); max-width: 430px; margin: 0; font-size: .95rem; }
+    .project-card, .experience-card, .info-card {
+      background: linear-gradient(145deg, rgb(22 36 58 / 92%), rgb(17 28 45 / 96%));
+      border: 1px solid var(--line); border-radius: 16px;
+    }
+    .project-card { padding: clamp(1.25rem, 3vw, 2rem); margin-top: 1.25rem; }
+    .project-top { display: flex; justify-content: space-between; gap: 1.5rem; align-items: start; flex-wrap: wrap; }
+    h3 { margin: 0; font-size: 1.4rem; letter-spacing: -.035em; }
+    .project-subtitle { color: var(--muted); margin: .35rem 0 0; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+    .tag { display: inline-flex; padding: .4rem .65rem; border: 1px solid #3a5272; border-radius: 99px; color: #c5d7f2; background: rgb(141 180 255 / 7%); font-size: .68rem; letter-spacing: .025em; text-transform: none; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.75rem; }
+    .detail { padding: 1.2rem; border-radius: 12px; border: 1px solid var(--line); background: rgb(8 16 29 / 38%); }
+    .detail h4 { margin: 0 0 .55rem; color: var(--accent-2); font: 500 .76rem/1.4 "DM Mono", monospace; letter-spacing: .08em; text-transform: uppercase; }
+    .detail p, .detail ul { margin: 0; color: var(--muted); font-size: .94rem; }
+    .detail ul { padding-left: 1.15rem; }
+    .detail li + li { margin-top: .35rem; }
+    .project-footer { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 1.5rem; }
+    .project-link { font-weight: 800; text-decoration: none; }
+    .project-link::after { content: " ↗"; }
+    .status { color: var(--gold); font: 500 .72rem/1.4 "DM Mono", monospace; text-transform: uppercase; letter-spacing: .06em; }
+    .other-projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
+    .other-projects .project-card { margin: 0; }
+    .other-projects p { color: var(--muted); margin-bottom: 0; }
+    .timeline { display: grid; gap: 1rem; }
+    .experience-card { display: grid; grid-template-columns: minmax(180px, .65fr) 1.35fr; gap: 1.5rem; padding: 1.5rem; }
+    .experience-card p { margin: .4rem 0 0; color: var(--muted); }
+    .company, .date { color: var(--muted); font-size: .88rem; }
+    .date { display: block; margin-top: .25rem; font-family: "DM Mono", monospace; }
+    .info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .info-card { padding: 1.4rem; }
+    .info-card h3 { color: var(--accent-2); font-size: 1rem; margin-bottom: .65rem; }
+    .info-card p { color: var(--muted); margin: 0; }
+    .contact-panel { display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; padding: clamp(1.4rem, 4vw, 2.5rem); background: linear-gradient(120deg, #1b3150, #14243b); border: 1px solid #395477; border-radius: 16px; }
+    .contact-panel p { color: var(--muted); margin: .55rem 0 0; }
+    footer { padding-block: 2rem 3rem; color: var(--muted); font-size: .85rem; }
+    @media (max-width: 700px) {
+      .wrap { width: min(var(--max), calc(100% - 2rem)); }
+      .nav { align-items: flex-start; flex-direction: column; padding-block: 1rem; gap: .7rem; }
+      nav { gap: .8rem 1rem; }
+      .project-grid, .other-projects, .info-grid { grid-template-columns: 1fr; }
+      .experience-card { grid-template-columns: 1fr; gap: .6rem; }
+      section { padding-block: 3.5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top">RYE<span>.</span>PASCO</a>
+      <nav aria-label="Main navigation">
+        <a href="#work">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero" aria-labelledby="intro-title">
+      <div class="eyebrow">IT graduate · Developer · QA</div>
+      <h1 id="intro-title">I build useful software, <span>then test it properly.</span></h1>
+      <p class="hero-copy">I'm an Information Technology graduate with hands-on experience in web development and game quality assurance, along with training in cybersecurity. I enjoy building practical tools, tracing difficult bugs, and making software more reliable.</p>
+      <div class="hero-links">
+        <a class="button primary" href="#work">Explore my work</a>
+        <a class="button" href="mailto:ryepasco@gmail.com">Get in touch</a>
+      </div>
+    </section>
+
+    <section id="work" aria-labelledby="work-title">
+      <div class="section-head">
+        <h2 id="work-title">Selected projects</h2>
+        <p class="section-note">A few projects that show the systems I've helped build, the problems I've worked through, and the tools I've used.</p>
+      </div>
+
+      <article class="project-card">
+        <div class="project-top">
+          <div>
+            <div class="kicker" style="color:var(--accent-2);">Featured project · Desktop application</div>
+            <h3 style="font-size:1.8rem; margin-top:.4rem;">AIO Sales System</h3>
+            <p class="project-subtitle">Point-of-sale and sales management application for a small business.</p>
+          </div>
+          <span class="status">Original app · Rust migration in progress</span>
+        </div>
+        <div class="tag-list" aria-label="Technologies">
+          <span class="tag">JavaScript</span><span class="tag">Electron</span><span class="tag">HTML / CSS</span><span class="tag">SQLite</span><span class="tag">JSON backups</span><span class="tag">Rust (migration)</span><span class="tag">egui / eframe</span>
+        </div>
+        <p class="project-subtitle" style="margin-top:1.35rem;">AIO Sales System brings checkout, inventory, ingredient tracking, product costing, and reporting into one desktop application. It is intended to reduce repetitive manual work and help keep stock and cost records consistent.</p>
+
+        <div class="project-grid">
+          <div class="detail">
+            <h4>What I worked on</h4>
+            <ul>
+              <li>Checkout and sales transaction workflows.</li>
+              <li>Inventory deductions tied to ingredient and recipe usage.</li>
+              <li>Ingredient and product costing.</li>
+              <li>Refund and void handling, including stock restoration.</li>
+            </ul>
+          </div>
+          <div class="detail">
+            <h4>Technical approach</h4>
+            <p>The original desktop application uses JavaScript, Electron, HTML, CSS, and SQLite, with JSON for data backups. The ongoing rewrite uses Rust with egui/eframe and SQLite, while retaining JSON backup compatibility.</p>
+          </div>
+          <div class="detail">
+            <h4>A challenge I solved</h4>
+            <p>Inventory had to be restored to the correct ingredient batches when an order was refunded or voided. I traced the original deduction and restoration flow, then added focused regression tests during the Rust migration to catch duplicate restoration and partial updates.</p>
+          </div>
+          <div class="detail">
+            <h4>What I learned</h4>
+            <p>Transaction-related features need careful attention to data integrity. Testing failure paths matters just as much as testing the normal checkout flow, especially when stock records affect day-to-day business operations.</p>
+          </div>
+        </div>
+        <div class="project-footer">
+          <a class="project-link" href="https://github.com/RyePasco/POS-system">Project overview on GitHub</a>
+          <span class="status">Source code and downloadable build are not linked here yet</span>
+        </div>
+      </article>
+
+      <div class="other-projects">
+        <article class="project-card">
+          <div class="kicker" style="color:var(--accent-2);">Group capstone</div>
+          <h3 style="margin-top:.4rem;">Produce Tracking System</h3>
+          <p class="project-subtitle">Python · Blockchain · Analytics</p>
+          <p>Our team developed a blockchain-based system for recording how produce moves through the supply chain. It was designed to keep a tamper-resistant history of handling and batch movement.</p>
+        </article>
+        <article class="project-card">
+          <div class="kicker" style="color:var(--accent-2);">Web design concepts</div>
+          <h3 style="margin-top:.4rem;">Clothing Store Designs</h3>
+          <p class="project-subtitle">HTML · CSS · JavaScript · Tailwind · Bootstrap</p>
+          <p>Responsive e-commerce concepts focused on product browsing, mobile-friendly layouts, and checkout experiences.</p>
+          <div class="project-footer"><a class="project-link" href="https://github.com/RyePasco/Sample-Ecommerce-website">View project repository</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" aria-labelledby="experience-title">
+      <div class="section-head">
+        <h2 id="experience-title">Experience</h2>
+        <p class="section-note">Practical experience across software testing and web development.</p>
+      </div>
+      <div class="timeline">
+        <article class="experience-card">
+          <div><h3>QA Game Tester</h3><div class="company">Testroniclabs</div><span class="date">Sep 2025 – Apr 2026</span></div>
+          <p>Found and reproduced defects on mobile and PC, documented issues in Jira with clear reproduction steps, and worked with developers to help verify fixes.</p>
+        </article>
+        <article class="experience-card">
+          <div><h3>Full-stack Developer</h3><div class="company">ROC</div><span class="date">Feb – Apr 2025</span></div>
+          <p>Built and maintained responsive web applications using WordPress and Elementor, improving user interface and experience based on feedback from the CEO and team lead.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-title">
+      <div class="section-head">
+        <h2 id="skills-title">Skills & education</h2>
+        <p class="section-note">Tools and foundations I've used across my projects, studies, and work experience.</p>
+      </div>
+      <div class="info-grid">
+        <article class="info-card"><h3>Programming & development</h3><p>Java, JavaScript, PHP, Python, HTML, CSS, Bootstrap, Tailwind CSS, MySQL, Microsoft SQL Server, SQLite, Git, GitHub.</p></article>
+        <article class="info-card"><h3>Tools & collaboration</h3><p>Jira, Figma, Canva, Photoshop, CapCut, DaVinci Resolve.</p></article>
+        <article class="info-card"><h3>Education</h3><p><strong>BS Information Technology</strong><br>Our Lady of Fatima University, Quezon City<br>June 2022 – July 2025</p></article>
+        <article class="info-card"><h3>Certifications</h3><p>Cisco NetAcad: Data Analytics Essentials, Endpoint Security, Ethical Hacker, Cybersecurity Analyst, Network Defense.<br><br>Certiport IT Specialist: Python Programming, Networking.</p></article>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="contact-panel">
+        <div>
+          <div class="kicker" style="color:var(--accent-2);">Have a project or opportunity?</div>
+          <h2 id="contact-title" style="margin-top:.5rem;">Let's connect.</h2>
+          <p>Reach out by email or find me on GitHub and LinkedIn.</p>
+        </div>
+        <div class="hero-links" style="margin:0;">
+          <a class="button primary" href="mailto:ryepasco@gmail.com">ryepasco@gmail.com</a>
+          <a class="button" href="https://github.com/RyePasco">GitHub</a>
+          <a class="button" href="https://linkedin.com/in/rye-pasco-041310356">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">© 2026 Rye Ruther Kyle Pasco · Built as a personal project portfolio.</footer>
+</body>
+</html>
